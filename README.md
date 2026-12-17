@@ -1,0 +1,1 @@
+# Linha-do-tempo-autom-tico
