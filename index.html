@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Linhas do Tempo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <line x1="2" y1="15" x2="28" y2="15" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="8" cy="15" r="3.4" fill="#f2b84b"/><circle cx="16" cy="15" r="3.4" fill="#fff"/><circle cx="23" cy="15" r="3.4" fill="#7fd0e8"/>
+      <line x1="8" y1="11.6" x2="8" y2="5" stroke="#fff" stroke-width="1.5"/><line x1="23" y1="18.4" x2="23" y2="25" stroke="#fff" stroke-width="1.5"/>
+    </svg>
+    <div>
+      <h1>Linhas do Tempo</h1>
+      <p>Planilha &rarr; desenho vetorial</p>
+    </div>
+  </div>
+  <div class="acoes">
+    <button id="btnAbrirProj" class="btn claro" type="button">Abrir projeto</button>
+    <button id="btnSalvarProj" class="btn claro" type="button">Salvar projeto</button>
+    <button id="btnExportar" class="btn destaque" type="button">Exportar…</button>
+    <input type="file" id="arqProjeto" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main class="app" id="app">
+
+  <!-- ===================== 1. DADOS ===================== -->
+  <section class="painel" id="pDados" aria-label="Importação e edição dos dados">
+    <div class="painel-topo"><h2>1. Dados</h2></div>
+    <div class="painel-corpo">
+      <label class="soltar" id="areaSoltar" for="arqPlanilha">
+        <strong>Importar planilha</strong>
+        <span>Clique ou arraste um arquivo .xlsx, .xls ou .csv</span>
+      </label>
+      <input type="file" id="arqPlanilha" accept=".xlsx,.xls,.xlsm,.csv,.txt,.tsv" hidden>
+
+      <div class="linha-campos" id="blocoPlanilha" hidden>
+        <label class="campo">Planilha
+          <select id="selPlanilha"></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" id="chkCabecalho" checked> A primeira linha contém os títulos das colunas</label>
+
+      <div class="botoes-linha">
+        <button class="btn" id="btnExemplo" type="button">Carregar exemplo</button>
+        <button class="btn" id="btnVazia" type="button">Tabela em branco</button>
+      </div>
+
+      <details class="secao" open>
+        <summary>Colunas usadas no desenho</summary>
+        <div class="secao-corpo" id="mapaColunas"></div>
+      </details>
+
+      <div id="resumo" class="resumo" aria-live="polite"></div>
+
+      <div class="tabela-barra">
+        <strong>Tabela (editável)</strong>
+        <button class="btn pequeno" id="btnAddLinha" type="button">+ Linha</button>
+      </div>
+      <div class="tabela-caixa"><table id="tabela" class="tabela"></table></div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. CONFIGURAÇÕES ===================== -->
+  <section class="painel" id="pConfig" aria-label="Configurações do desenho">
+    <div class="painel-topo"><h2>2. Desenho</h2></div>
+    <div class="painel-corpo">
+      <div class="temas" id="temas"></div>
+      <div id="painelSel" class="sel-evento"></div>
+      <div id="controles"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. VISUALIZAÇÃO ===================== -->
+  <section class="vista" id="pVista" aria-label="Visualização da linha do tempo">
+    <div class="barra-vista">
+      <button class="btn pequeno" id="btnTogDados" type="button" title="Mostrar ou ocultar o painel de dados">Dados</button>
+      <button class="btn pequeno" id="btnTogConfig" type="button" title="Mostrar ou ocultar o painel de configurações">Desenho</button>
+      <span class="sep"></span>
+      <button class="btn pequeno" id="zMenos" type="button" aria-label="Diminuir zoom">&minus;</button>
+      <input type="range" id="zRange" min="5" max="400" value="50" aria-label="Zoom">
+      <button class="btn pequeno" id="zMais" type="button" aria-label="Aumentar zoom">+</button>
+      <output id="zRot">50%</output>
+      <button class="btn pequeno" id="zAjustar" type="button" title="Ajustar o desenho à largura da área">Ajustar</button>
+      <button class="btn pequeno" id="z100" type="button">100%</button>
+      <span class="sep"></span>
+      <button class="btn pequeno" id="btnResetTodos" type="button" title="Descartar todos os ajustes manuais e refazer o posicionamento automático">Refazer posições</button>
+      <span class="dica">Arraste uma caixa para movê-la &middot; Ctrl + roda do mouse = zoom &middot; arraste o fundo para rolar</span>
+    </div>
+    <div class="area-desenho" id="viewer" tabindex="0"></div>
+    <div class="rodape-vista" id="infoDesenho"></div>
+  </section>
+</main>
+
+<dialog id="dlgExportar">
+  <form method="dialog" id="formExportar">
+    <h3>Exportar desenho</h3>
+    <fieldset>
+      <legend>Formato</legend>
+      <label class="radio"><input type="radio" name="fmt" value="svg" checked> <span><b>SVG</b> &mdash; vetorial, editável em Illustrator, Inkscape e PowerPoint</span></label>
+      <label class="radio"><input type="radio" name="fmt" value="png"> <span><b>PNG</b> &mdash; imagem de alta resolução</span></label>
+      <label class="radio"><input type="radio" name="fmt" value="pdf"> <span><b>PDF</b> &mdash; vetorial, página no tamanho do desenho</span></label>
+    </fieldset>
+    <label class="campo">Nome do arquivo
+      <input type="text" id="expNome" value="linha-do-tempo">
+    </label>
+    <label class="campo" id="expEscalaBloco">Resolução do PNG
+      <select id="expEscala">
+        <option value="1">1× (tamanho do desenho)</option>
+        <option value="2" selected>2× (recomendado)</option>
+        <option value="3">3×</option>
+        <option value="4">4× (impressão)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="expTransp"> Fundo transparente (SVG e PNG)</label>
+    <p class="nota" id="expNota"></p>
+    <div class="botoes-linha fim">
+      <button class="btn" value="cancelar" type="submit">Cancelar</button>
+      <button class="btn destaque" id="btnConfExport" value="ok" type="button">Exportar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/svg2pdf.umd.min.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/desenho.js"></script>
+<script src="js/exportar.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

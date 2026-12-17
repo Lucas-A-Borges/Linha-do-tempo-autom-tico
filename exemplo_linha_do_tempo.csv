@@ -1,0 +1,15 @@
+﻿Data;Marco;Descrição;Categoria;Responsável
+15/01/2024;Kick-off do projeto;Reunião inicial com patrocinadores e definição do escopo macro.;Gestão;Marina Costa
+02/02/2024;Levantamento de requisitos;Entrevistas com 12 áreas e consolidação do documento de requisitos funcionais e não funcionais.;Planejamento;Carlos Lima
+20/02/2024;Aprovação do escopo;Comitê executivo aprova o escopo, o cronograma e o orçamento.;Gestão;Marina Costa
+11/03/2024;Arquitetura definida;Desenho da arquitetura técnica e escolha das plataformas.;Tecnologia;Paulo Souza
+25/03/2024;Protótipo navegável;Protótipo de alta fidelidade validado com usuários-chave.;Design;Ana Beatriz
+25/03/2024;Contratação de fornecedor;Contrato assinado para infraestrutura em nuvem.;Gestão;Marina Costa
+22/04/2024;Início do desenvolvimento;Primeira sprint com a equipe completa.;Tecnologia;Paulo Souza
+17/06/2024;Entrega do módulo 1;Cadastros, autenticação e painel inicial entregues e homologados.;Tecnologia;Paulo Souza
+05/08/2024;Entrega do módulo 2;Relatórios, integrações com o ERP e rotinas de importação de dados legados, com validação cruzada das informações.;Tecnologia;Paulo Souza
+23/09/2024;Testes integrados;Testes de carga, segurança e aceite com usuários.;Qualidade;Renata Dias
+14/10/2024;Treinamento das equipes;Capacitação presencial em três unidades.;Planejamento;Carlos Lima
+18/11/2024;Go-live;Entrada em produção com suporte reforçado.;Gestão;Marina Costa
+02/12/2024;Estabilização;Correções e ajustes finos pós-implantação.;Qualidade;Renata Dias
+20/01/2025;Encerramento do projeto;Lições aprendidas e entrega formal à operação.;Gestão;Marina Costa
