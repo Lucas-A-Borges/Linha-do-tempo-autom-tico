@@ -1,5 +1,6 @@
 # GERADOR DE LINHAS DO TEMPO
 ==========================
+
 COMO USAR
 1. Extraia o ZIP em qualquer pasta.
 2. Dê dois cliques em index.html (Chrome ou Edge). Não precisa instalar nada nem ter internet.
